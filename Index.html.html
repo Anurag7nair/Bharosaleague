@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>BHAROSA LEAGUE</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      background:#000;
+      color:white;
+      min-height:100vh;
+      overflow-x:hidden;
+
+      background-image:
+      radial-gradient(circle at top left,#ffcc0015,transparent 25%),
+      radial-gradient(circle at bottom right,#ff006615,transparent 25%);
+    }
+
+    .container{
+      width:95%;
+      max-width:1450px;
+      margin:auto;
+      padding:30px 0;
+    }
+
+    .topbar{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .logo{
+      width:220px;
+      height:auto;
+      object-fit:contain;
+      margin-bottom:20px;
+    }
+
+    .title{
+      font-size:64px;
+      font-weight:900;
+      letter-spacing:2px;
+
+      background:linear-gradient(to right,#ffcc00,#ff0066);
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+
+    .powered{
+      margin-top:10px;
+      color:#bdbdbd;
+      font-size:13px;
+      letter-spacing:3px;
+    }
+
+    .date-box{
+      margin-top:20px;
+      display:inline-block;
+      padding:14px 28px;
+      border-radius:18px;
+      background:#0d0d0d;
+      border:1px solid #1f1f1f;
+      color:#d6d6d6;
+    }
+
+    .main{
+      display:grid;
+      grid-template-columns:340px 1fr;
+      gap:25px;
+    }
+
+    .card{
+      background:#0b0b0b;
+      border:1px solid #1c1c1c;
+      border-radius:28px;
+
+      box-shadow:
+      0 0 25px rgba(255,255,255,0.03),
+      inset 0 0 25px rgba(255,255,255,0.02);
+    }
+
+    .sidebar{
+      padding:25px;
+      height:fit-content;
+      position:sticky;
+      top:20px;
+    }
+
+    .section-title{
+      font-size:24px;
+      font-weight:bold;
+      margin-bottom:20px;
+    }
+
+    input,
+    select{
+      width:100%;
+      padding:16px;
+      border:none;
+      outline:none;
+      border-radius:16px;
+      margin-bottom:15px;
+
+      background:#121212;
+      color:white;
+
+      border:1px solid #222;
+      font-size:15px;
+    }
+
+    input[type="file"]{
+      background:none;
+      border:none;
+      padding:0;
+    }
+
+    .btn{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:16px;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    .btn:hover{
+      transform:scale(1.03);
+    }
+
+    .primary{
+      background:linear-gradient(90deg,#ffcc00,#ff0066);
+      color:black;
+    }
+
+    .danger{
+      background:#ff2d2d;
+      color:white;
+    }
+
+    .points{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:10px;
+      margin-bottom:15px;
+    }
+
+    .point-btn{
+      padding:16px;
+      border-radius:16px;
+      text-align:center;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      border:2px solid transparent;
+      background:#121212;
+    }
+
+    .point-btn:hover{
+      transform:translateY(-3px);
+    }
+
+    .p20{
+      border-color:#00ff99;
+      color:#00ff99;
+    }
+
+    .p50{
+      border-color:#00b7ff;
+      color:#00b7ff;
+    }
+
+    .p100{
+      border-color:#ffcc00;
+      color:#ffcc00;
+    }
+
+    .red{
+      border-color:#ff4d4d;
+      color:#ff4d4d;
+    }
+
+    .leaderboard{
+      padding:25px;
+    }
+
+    .leaderboard-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:25px;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .player-card{
+      background:#101010;
+      border:1px solid #1f1f1f;
+      border-radius:24px;
+      padding:22px;
+      margin-bottom:18px;
+      transition:0.3s;
+    }
+
+    .player-card:hover{
+      transform:translateY(-4px);
+
+      box-shadow:
+      0 0 25px rgba(255,204,0,0.10);
+    }
+
+    .player-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .player-left{
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+
+    .rank{
+      width:58px;
+      height:58px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:20px;
+      font-weight:bold;
+    }
+
+    .gold{
+      background:#ffcc00;
+      color:black;
+    }
+
+    .silver{
+      background:#d9d9d9;
+      color:black;
+    }
+
+    .bronze{
+      background:#ff7b00;
+      color:white;
+    }
+
+    .normal{
+      background:#1d1d1d;
+    }
+
+    .avatar{
+      width:78px;
+      height:78px;
+      border-radius:50%;
+      object-fit:cover;
+      border:3px solid #ffcc00;
+    }
+
+    .player-name{
+      font-size:26px;
+      font-weight:bold;
+    }
+
+    .bharosa{
+      font-size:46px;
+      font-weight:900;
+
+      background:linear-gradient(to right,#00ffb7,#00b7ff);
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+
+    .history-page{
+      padding:25px;
+      margin-top:25px;
+    }
+
+    .history-card{
+      background:#111;
+      border:1px solid #1e1e1e;
+      padding:18px;
+      border-radius:18px;
+      margin-bottom:12px;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .plus{
+      color:#00ff99;
+      font-weight:bold;
+    }
+
+    .minus{
+      color:#ff4d4d;
+      font-weight:bold;
+    }
+
+    @media(max-width:900px){
+
+      .main{
+        grid-template-columns:1fr;
+      }
+
+      .title{
+        font-size:42px;
+      }
+
+      .sidebar{
+        position:relative;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="topbar">
+
+    <img class="logo" src="MK LOGO.jpg">
+
+    <div class="title">
+      BHAROSA LEAGUE ⚡
+    </div>
+
+    <div class="powered">
+      POWERED BY MIYA KEBABS
+    </div>
+
+    <div class="date-box" id="date"></div>
+
+  </div>
+
+  <div class="main">
+
+    <div class="sidebar card">
+
+      <div class="section-title">
+        👤 Add Player
+      </div>
+
+      <input
+      type="text"
+      id="name"
+      placeholder="Enter player name">
+
+      <input
+      type="file"
+      id="avatar">
+
+      <button
+      class="btn primary"
+      onclick="addPlayer()">
+
+      Add Player
+
+      </button>
+
+      <br><br>
+
+      <div class="section-title">
+        ⚡ Manage Bharosa
+      </div>
+
+      <select id="playerSelect"></select>
+
+      <div class="points">
+
+        <div
+        class="point-btn p20"
+        onclick="addPoints(20)">
+
+        +20
+
+        </div>
+
+        <div
+        class="point-btn p50"
+        onclick="addPoints(50)">
+
+        +50
+
+        </div>
+
+        <div
+        class="point-btn p100"
+        onclick="addPoints(100)">
+
+        +100
+
+        </div>
+
+      </div>
+
+      <div class="points">
+
+        <div
+        class="point-btn red"
+        onclick="minusPoints(20)">
+
+        -20
+
+        </div>
+
+        <div
+        class="point-btn red"
+        onclick="minusPoints(50)">
+
+        -50
+
+        </div>
+
+        <div
+        class="point-btn red"
+        onclick="minusPoints(100)">
+
+        -100
+
+        </div>
+
+      </div>
+
+      <button
+      class="btn danger"
+      onclick="clearHistory()">
+
+      Clear History
+
+      </button>
+
+      <button
+      class="btn danger"
+      onclick="clearPoints()">
+
+      Clear All Points
+
+      </button>
+
+    </div>
+
+    <div>
+
+      <div class="leaderboard card">
+
+        <div class="leaderboard-header">
+
+          <h1>
+            🏆 Bharosa Rankings
+          </h1>
+
+          <h3 id="month"></h3>
+
+        </div>
+
+        <div id="leaderboard"></div>
+
+      </div>
+
+      <div class="history-page card">
+
+        <div class="leaderboard-header">
+
+          <h1>
+            📜 Bharosa History
+          </h1>
+
+        </div>
+
+        <div id="historyPage"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+let players =
+JSON.parse(localStorage.getItem("players")) || [];
+
+const ADMIN_PASSWORD = "2000";
+
+document.getElementById("date").innerText =
+new Date().toDateString();
+
+document.getElementById("month").innerText =
+new Date().toLocaleString(
+'default',
+{ month:'long' }
+) + " Rankings";
+
+function saveData(){
+
+localStorage.setItem(
+"players",
+JSON.stringify(players)
+);
+
+}
+
+function addPlayer(){
+
+const name =
+document.getElementById("name").value;
+
+const file =
+document.getElementById("avatar").files[0];
+
+if(!name) return;
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+
+const player = {
+
+id:Date.now(),
+name:name,
+avatar:e.target.result,
+points:0,
+history:[]
+
+};
+
+players.push(player);
+
+saveData();
+render();
+
+document.getElementById("name").value = "";
+
+}
+
+if(file){
+
+reader.readAsDataURL(file);
+
+}else{
+
+reader.onload({
+target:{
+result:
+"https://cdn-icons-png.flaticon.com/512/4140/4140037.png"
+}
+});
+
+}
+
+}
+
+function addPoints(points){
+
+const playerId =
+document.getElementById("playerSelect").value;
+
+if(!playerId) return;
+
+const player =
+players.find(
+p=>p.id == playerId
+);
+
+player.points += points;
+
+player.history.unshift({
+
+type:"Added",
+points:points,
+date:new Date().toLocaleString()
+
+});
+
+players.sort(
+(a,b)=>b.points-a.points
+);
+
+saveData();
+render();
+
+}
+
+function minusPoints(points){
+
+const playerId =
+document.getElementById("playerSelect").value;
+
+if(!playerId) return;
+
+const player =
+players.find(
+p=>p.id == playerId
+);
+
+player.points -= points;
+
+if(player.points < 0){
+player.points = 0;
+}
+
+player.history.unshift({
+
+type:"Deducted",
+points:points,
+date:new Date().toLocaleString()
+
+});
+
+players.sort(
+(a,b)=>b.points-a.points
+);
+
+saveData();
+render();
+
+}
+
+function clearHistory(){
+
+const password =
+prompt("Enter Password");
+
+if(password !== ADMIN_PASSWORD){
+
+alert("Wrong Password");
+return;
+
+}
+
+players.forEach(player=>{
+
+player.history = [];
+
+});
+
+saveData();
+render();
+
+alert("History Cleared");
+
+}
+
+function clearPoints(){
+
+const password =
+prompt("Enter Password");
+
+if(password !== ADMIN_PASSWORD){
+
+alert("Wrong Password");
+return;
+
+}
+
+players.forEach(player=>{
+
+player.points = 0;
+
+});
+
+saveData();
+render();
+
+alert("Points Cleared");
+
+}
+
+function render(){
+
+const leaderboard =
+document.getElementById("leaderboard");
+
+const playerSelect =
+document.getElementById("playerSelect");
+
+const historyPage =
+document.getElementById("historyPage");
+
+leaderboard.innerHTML = "";
+historyPage.innerHTML = "";
+
+playerSelect.innerHTML =
+"<option value=''>Select Player</option>";
+
+players.forEach((player,index)=>{
+
+playerSelect.innerHTML += `
+
+<option value="${player.id}">
+${player.name}
+</option>
+
+`;
+
+let rankClass = "normal";
+
+if(index == 0)
+rankClass = "gold";
+
+else if(index == 1)
+rankClass = "silver";
+
+else if(index == 2)
+rankClass = "bronze";
+
+leaderboard.innerHTML += `
+
+<div class="player-card">
+
+<div class="player-top">
+
+<div class="player-left">
+
+<div class="rank ${rankClass}">
+#${index + 1}
+</div>
+
+<img
+class="avatar"
+src="${player.avatar}">
+
+<div class="player-name">
+${player.name}
+</div>
+
+</div>
+
+<div>
+
+<div class="bharosa">
+${player.points}
+</div>
+
+<div>
+Bharosa
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+player.history.forEach(h=>{
+
+historyPage.innerHTML += `
+
+<div class="history-card">
+
+<div>
+
+<strong>
+${player.name}
+</strong>
+
+${h.type == "Added"
+? "received"
+: "lost"}
+
+<strong class="${
+h.type == "Added"
+? "plus"
+: "minus"
+}">
+
+${h.points} Bharosa
+
+</strong>
+
+</div>
+
+<div>
+${h.date}
+</div>
+
+</div>
+
+`;
+
+});
+
+});
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
